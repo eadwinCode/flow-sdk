@@ -294,6 +294,10 @@ functions, as the dashboard does.
   it was held, so held runs do not all start at once. Its singleton key is held from
   the start, as for any run.
 - `404` for a function the app does not have.
+- `409` for a resume while the whole app is paused: **Pause all** on the app's page, or
+  billing (on the Free plan, only one app runs). Resume the app in the dashboard. A
+  pause still works. While the app is paused, a deploy adds its new functions paused
+  too.
 
 ## Realtime
 

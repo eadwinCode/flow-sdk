@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Engine change (v2.7.0), no SDK update needed.** While a whole app is paused
+  (**Pause all** in the dashboard, or billing), `flow.functions.resume(fn)` / Go
+  `client.Functions().Resume` gets `409`, on every plan. Before, it resumed the
+  function. Resume the app in the dashboard. Pausing works as before. While the app is
+  paused, a deploy adds its new functions paused too.
+
 ## v0.10.0
 
 - **`FLOW_DEV` is now `FLOW_LOCAL_DEV`.** Dev mode (no signature checks, and no keys

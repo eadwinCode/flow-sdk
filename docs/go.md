@@ -268,7 +268,8 @@ functions, as the dashboard does: new runs are refused (or held, with
 `StartOpts.WhenPaused`), and its active runs pause at their next step.
 `Resume` lets the function and its paused runs go on. Each gives a
 `flow.PauseResult`: `Paused`, and `Runs`, how many runs it paused or resumed. An
-unknown function is an error (`404`).
+unknown function is an error (`404`). `Resume` is an error (`409`) while the whole app
+is paused (**Pause all** in the dashboard, or billing): resume the app in the dashboard.
 
 ## Subscribe from a server
 

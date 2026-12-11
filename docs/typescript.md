@@ -201,7 +201,8 @@ v0.8.0. Pauses and resumes the app's functions, as the dashboard does.
 | `resume(fn, { env }?)` | `{ paused: false, runs }`. The function and its paused runs go on. |
 
 Each throws `function pause failed (<status>): ...` (or `resume`) on an error answer:
-`404` for a function the app does not have.
+`404` for a function the app does not have. `resume` gets `409` while the whole app is
+paused (**Pause all** in the dashboard, or billing): resume the app in the dashboard.
 
 ## `flow.realtime`
 
