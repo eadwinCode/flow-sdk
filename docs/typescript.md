@@ -158,7 +158,7 @@ ID. Gives back:
 
 A paused function refuses the start (`reason: "paused"`). With `whenPaused: "hold"`
 (v0.8.0), it takes the run anyway: the run waits, paused, and starts when the function
-is resumed.
+is resumed (or its app, if the whole app is paused).
 
 It does not throw when the run did not start. It throws `start failed (<status>): <engine error>`
 on any other answer (for example `429` when the plan's events a second are used up).
