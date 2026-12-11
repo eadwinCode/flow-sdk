@@ -95,7 +95,7 @@ start.
 - `data` defaults to `{}`. `user` is optional.
 - `whenPaused` is `"refuse"` (the default) or `"hold"`. With `"hold"`, a paused
   function takes the run anyway: it is made `paused`, and starts when the function is
-  resumed. The answer is then `started: true`.
+  resumed (or its app, if the whole app is paused). The answer is then `started: true`.
 - `id` (1 to 256 characters) makes a retry safe: the same `id` lands on the same run.
   The answer then has `"existed": true`, whatever the run's state.
 - Singleton, throttle, concurrency and priority apply. Rate limit, debounce and
@@ -245,7 +245,8 @@ dashboard's Retry. It keeps its run ID, and its finished steps are not run again
 ```
 
 `retried` is `false` for a run that has not failed or been cancelled. With `reason:
-"paused"`, its function is paused: resume it first. With `reason: "singleton"`,
+"paused"`, its function is paused: resume it first (or its app, if the whole app is
+paused). With `reason: "singleton"`,
 another run holds its singleton key now. `404` for a run that is missing or another
 app's. As a start: `402` or `403` when the workspace may start no runs, and it uses
 one of the plan's events a second (`429` past it).
@@ -294,6 +295,11 @@ functions, as the dashboard does.
   it was held, so held runs do not all start at once. Its singleton key is held from
   the start, as for any run.
 - `404` for a function the app does not have.
+- `409` for a resume while the whole app is paused: **Pause all** on the app's page, or
+  billing (on the Free plan, only one app runs). Resume the app in the dashboard. On
+  the Free plan, pause the app that runs now first, or pick a paid plan. A pause still
+  works. While the app is paused, a deploy adds its new (or returning) functions
+  paused too.
 
 ## Realtime
 

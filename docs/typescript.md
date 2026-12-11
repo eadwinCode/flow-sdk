@@ -158,7 +158,7 @@ ID. Gives back:
 
 A paused function refuses the start (`reason: "paused"`). With `whenPaused: "hold"`
 (v0.8.0), it takes the run anyway: the run waits, paused, and starts when the function
-is resumed.
+is resumed (or its app, if the whole app is paused).
 
 It does not throw when the run did not start. It throws `start failed (<status>): <engine error>`
 on any other answer (for example `429` when the plan's events a second are used up).
@@ -201,7 +201,8 @@ v0.8.0. Pauses and resumes the app's functions, as the dashboard does.
 | `resume(fn, { env }?)` | `{ paused: false, runs }`. The function and its paused runs go on. |
 
 Each throws `function pause failed (<status>): ...` (or `resume`) on an error answer:
-`404` for a function the app does not have.
+`404` for a function the app does not have. `resume` gets `409` while the whole app is
+paused (**Pause all** in the dashboard, or billing): resume the app in the dashboard.
 
 ## `flow.realtime`
 

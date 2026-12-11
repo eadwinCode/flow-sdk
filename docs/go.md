@@ -210,7 +210,8 @@ if !res.Started && res.Reason == "singleton" {
 | `Reason` | Why no run started: `singleton`, `paused` or `not_found`. |
 
 v0.8.0: `StartOpts.WhenPaused: "hold"` makes a paused function take the run anyway.
-The run waits, paused, and starts when the function is resumed. The default,
+The run waits, paused, and starts when the function is resumed (or its app, if the
+whole app is paused). The default,
 `"refuse"`, answers `Reason: "paused"`.
 | `ActiveRunID` | With `singleton`: the run that holds the key. Empty if it ended in between. |
 
@@ -268,7 +269,8 @@ functions, as the dashboard does: new runs are refused (or held, with
 `StartOpts.WhenPaused`), and its active runs pause at their next step.
 `Resume` lets the function and its paused runs go on. Each gives a
 `flow.PauseResult`: `Paused`, and `Runs`, how many runs it paused or resumed. An
-unknown function is an error (`404`).
+unknown function is an error (`404`). `Resume` is an error (`409`) while the whole app
+is paused (**Pause all** in the dashboard, or billing): resume the app in the dashboard.
 
 ## Subscribe from a server
 

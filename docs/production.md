@@ -164,6 +164,8 @@ What you can do:
   for a cron, and **Bulk actions**: replay failed runs, or cancel active runs, at
   most 500 per go.
 - On an app: **Resync**, **Change URL**, **Pause all** / **Resume all**, **Delete**.
+  While an app is paused, its own key can not resume any of its functions (`409`):
+  use **Resume all**. A deploy adds its new (or returning) functions paused too.
 
 Runs are deleted 3 days after they end (4 days for failed runs), unless kept. Events
 are kept 4 days.
