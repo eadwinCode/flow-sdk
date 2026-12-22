@@ -136,6 +136,9 @@ type Opcode struct {
 	// with WaitForEvent above.
 	Function string          `json:"function,omitempty"`
 	User     json.RawMessage `json:"user,omitempty"`
+
+	// Sandbox: what to do (see step/sandbox.go).
+	Request any `json:"request,omitempty"`
 }
 
 // Opcode names.
@@ -147,6 +150,7 @@ const (
 	OpWaitForEvent   = "WaitForEvent"
 	OpSendEvent      = "SendEvent"
 	OpInvokeFunction = "InvokeFunction"
+	OpSandbox        = "Sandbox"
 )
 
 // Duration turns a Go duration into the engine's text form: "<n>s" when it is

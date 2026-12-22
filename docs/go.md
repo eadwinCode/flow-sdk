@@ -132,6 +132,37 @@ new step; the engine then runs those steps at the same time. It gives back
 `group.Results` (`Value`, `Error` per function, and `AnyError()`). Do not call steps
 from goroutines you start yourself.
 
+## Sandboxes
+
+**Coming soon.** Sandboxes are not turned on in Clevix Flow yet, so do not use these
+steps: the run would fail.
+
+A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
+needs a step ID. A finished call does not run again when the run continues.
+
+```go
+sb, err := step.CreateSandbox(ctx, "create", step.SandboxOpts{Image: "go", VCPU: 1})
+if err != nil {
+	return nil, err
+}
+res, err := sb.Run(ctx, "test", "go test ./...", step.CommandOpts{Timeout: 10 * time.Minute})
+```
+
+| Function | Gives back |
+| --- | --- |
+| `step.CreateSandbox(ctx, id, step.SandboxOpts{Name, Image, VCPU, MemoryMB, Env, NoInternet, IdleTimeout})` | `*step.Sandbox` |
+| `sb.Run(ctx, id, command, step.CommandOpts{Cwd, Env, Timeout})` | `step.CommandResult`. `command` runs through `/bin/sh -c` |
+| `sb.Exec(ctx, id, []string{program, args...}, step.CommandOpts{...})` | the same, with no shell |
+| `sb.WriteFile(ctx, id, path, content)` | `error` |
+| `sb.ReadFile(ctx, id, path)` | `[]byte` |
+| `sb.Destroy(ctx, id)` | `error`. Without it, the sandbox goes when the run ends |
+
+Any exit code is a result, not an error. A file is at most 2 MB, and files written at the
+same time (in one `group.Parallel`) at most about 3 MB together. A failed action gives a
+`*step.StepError` and is not tried again; compare its `Name` with `step.SandboxTimeout`
+and the others. The images, sizes, limits and errors are in
+[Sandboxes](sandboxes.md).
+
 ## Errors
 
 | Function | Use |

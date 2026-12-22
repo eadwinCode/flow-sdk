@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Sandbox steps, coming soon.** `step.sandbox.create` / Go `step.CreateSandbox` start a
+  small, separate Linux machine for the run, with steps to run commands, write and read
+  files, and remove it. Sandboxes are not turned on in Clevix Flow yet, so do not use
+  these steps: the run would fail. See [Sandboxes](docs/sandboxes.md).
+- **TypeScript: a step call with wrong input now throws on every call.** Before, a caught
+  error from `step.sleep("id", "nonsense")` was not thrown again while the engine ran a
+  parallel step, and the run failed with `StepNotFound`.
+
 - **Engine change (v2.7.0), no SDK update needed.** While a whole app is paused
   (**Pause all** in the dashboard, or billing), `flow.functions.resume(fn)` / Go
   `client.Functions().Resume` gets `409`, on every plan. Before, it resumed the

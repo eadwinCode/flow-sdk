@@ -1,5 +1,6 @@
 import type { CancelOn, FlowEvent, IncomingEvent, Json, SerializedError } from "@clevix/protocol";
 import type { StreamItem } from "./realtime.ts";
+import type { SandboxTools } from "./sandbox.ts";
 
 // Public types of the SDK. Config option shapes follow Inngest's `inngest` package
 // and are sent to the engine as given (see docs/protocol.md, "Sync").
@@ -85,6 +86,8 @@ export interface StepTools {
   waitForEvent(id: string, options: WaitForEventOptions): Promise<FlowEvent | null>;
   sendEvent(id: string, events: IncomingEvent | IncomingEvent[]): Promise<{ ids: string[] }>;
   invoke<T = Json>(id: string, options: InvokeOptions): Promise<T>;
+  /** Small, separate Linux machines for this run. Needs an engine with sandboxes turned on. */
+  sandbox: SandboxTools;
 }
 
 export interface HandlerContext {
