@@ -24,9 +24,9 @@ export interface SandboxCreate {
   name?: string;
   /** Default: "node". */
   image?: SandboxImage | (string & {});
-  /** Default: 1. */
+  /** Up to the plan's limit. Default: 1. */
   vcpu?: number;
-  /** 1024, 2048 or 4096 for each vCPU. Default: 1024 for each vCPU. */
+  /** 1024, 2048 or 4096 for each vCPU, up to the plan's limit. Default: 1024 for each vCPU. */
   memoryMb?: number;
   /** Set for every command in this sandbox. */
   env?: Record<string, string>;

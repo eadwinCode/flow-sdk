@@ -317,8 +317,9 @@ memo decides replay.
 ### Sandbox steps
 
 A sandbox is a small, separate Linux machine that a run can start. **Not released yet:**
-no SDK sends this opcode today, and an engine without it fails the run with
-"unsupported opcode". So the engine must have it before an SDK does. The types are in
+no SDK sends this opcode today. An engine without it refuses the app's whole answer
+("app returned 206 without a valid list of steps"), tries again, and in the end fails the
+run. So the engine must have it before an SDK does. The types are in
 [`packages/protocol/src/sandbox.ts`](https://github.com/eadwinCode/flow-sdk/blob/main/packages/protocol/src/sandbox.ts).
 
 Each action is one step. The SDK reports it like `InvokeFunction` and never runs
