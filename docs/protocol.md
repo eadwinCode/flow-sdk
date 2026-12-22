@@ -309,9 +309,65 @@ Opcodes for the step kinds:
 | `step.waitForEvent(id, { event, timeout, match? , if? })` | `WaitForEvent { event, timeout, match?, if? }` | the matching event, or `null` on timeout (Go: `ErrEventNotReceived`) |
 | `step.sendEvent(id, event \| events)` | `SendEvent { events }` | `{ ids: string[] }` |
 | `step.invoke(id, { function, data?, timeout? })` | `InvokeFunction { function, data?, timeout? }` (`function` is the full `<appId>-<functionId>`) | the child's output, or `{ error }` (thrown as `StepError`) |
+| Sandbox steps (not in the SDKs yet) | `Sandbox { request }`, see [Sandbox steps](#sandbox-steps) | the action's result, or `{ error }` (thrown as `StepError`) |
 
 `Sleep.until` must be computed only when the step is new, never on replay, since the
 memo decides replay.
+
+### Sandbox steps
+
+A sandbox is a small, separate Linux machine that a run can start. **Not released yet:**
+no SDK sends this opcode today, and an engine without it fails the run with
+"unsupported opcode". So the engine must have it before an SDK does. The types are in
+[`packages/protocol/src/sandbox.ts`](https://github.com/eadwinCode/flow-sdk/blob/main/packages/protocol/src/sandbox.ts).
+
+Each action is one step. The SDK reports it like `InvokeFunction` and never runs
+anything itself: the engine does the action, then calls the app with the result in the
+memo. So a command may take longer than the function's step timeout.
+
+```json
+{ "op": "Sandbox", "id": "<hashed step ID>", "name": "test",
+  "request": { "action": "run", "sandboxId": "<from create>", "command": "npm test", "timeout": "10m" } }
+```
+
+| `action` | Other fields of `request` | Memo value |
+| --- | --- | --- |
+| `create` | `name?`, `image?`, `vcpu?`, `memoryMb?`, `env?`, `internet?`, `idleTimeout?` | `{ sandboxId, name, image, vcpu, memoryMb, expiresAt }` |
+| `run` | `sandboxId`, `command`, `cwd?`, `env?`, `timeout?` | `{ exitCode, stdout, stderr, stdoutTruncated, stderrTruncated }` |
+| `writeFile` | `sandboxId`, `path`, `content`, `encoding?` | `null` |
+| `readFile` | `sandboxId`, `path`, `encoding?` | `{ content, encoding }` |
+| `destroy` | `sandboxId` | `null`, also when it is already gone |
+
+- **Leave out what the user did not set.** The engine fills in the defaults: image `node`,
+  1 vCPU, 1024 MB for each vCPU, internet on, `cwd` `/work`, `timeout` `5m`, `idleTimeout`
+  `15m`, `encoding` `utf8`. It also checks the values, so the SDK does not check the
+  image's name or the size.
+- `image` is `node`, `python`, `go`, `rust`, `dotnet` or `full` (all of them).
+- `command` as text runs through `/bin/sh -c`. As a list it is a program and its
+  arguments, with no shell.
+- Any `exitCode` is a result, not an error.
+- Each of `stdout` and `stderr` keeps its last 512 KB. `stdoutTruncated` and
+  `stderrTruncated` say if more was cut.
+- A file is at most 2 MB. Send it as `base64` if it is not UTF-8 text.
+- Durations are as everywhere: `"30s"`, `"5m"` or milliseconds as a number.
+- `sandboxId` works only in the run that created it. When the run ends, the engine
+  removes every sandbox it still has.
+- The engine does not show `env` values on the run page, only their names. It does
+  store and show the command and its output.
+
+A failed action gives `{ error }`. The engine does not retry it, since a command may not
+be safe to run twice. The error's `name` says why:
+
+| `name` | Why |
+| --- | --- |
+| `SandboxInvalid` | The request is wrong: an unknown image, a bad size, path or duration |
+| `SandboxNotAllowed` | The plan has no sandboxes, or not this size; or they are turned off |
+| `SandboxStartFailed` | The machine did not start |
+| `SandboxNotFound` | No such sandbox in this run, or it was already removed |
+| `SandboxLost` | The machine stopped during the step. A command may have done part of its work |
+| `SandboxTimeout` | The command passed its `timeout` and was killed |
+| `SandboxCommandFailed` | The program or the working folder is not there, or the command never started |
+| `SandboxFileFailed` | The file is missing, too big, or not UTF-8 when read as `utf8` |
 
 ### Errors
 

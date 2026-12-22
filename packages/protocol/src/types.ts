@@ -3,6 +3,8 @@
 // The engine never runs user code: it sends an InvokeRequest to an app and
 // gets back an InvokeOutcome built from the app's HTTP response.
 
+import type { SandboxRequest } from "./sandbox.ts";
+
 /**
  * Any JSON value. Typed loosely on purpose: Workers RPC types turn `unknown` into
  * `never`, and a recursive JSON type hits TypeScript's depth limit there.
@@ -137,6 +139,13 @@ export type Opcode =
       user?: Json;
       /** Stop waiting after this long; the step then fails with InvokeTimeout. */
       timeout?: string | number;
+    }
+  | {
+      op: "Sandbox";
+      id: string;
+      name: string;
+      /** What to do, kept apart from the fields above since `create` has its own `name`. */
+      request: SandboxRequest;
     };
 
 /** The invoker's summary of one app call, handed to RunDO.applyResult. */
