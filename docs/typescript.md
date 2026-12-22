@@ -247,6 +247,39 @@ The browser side is `readStream` from `@clevix/flow/realtime`:
 `readStream({ refreshToken, after?, onItem, onEnd?, onGone?, onState?, WebSocket? })`
 gives back a function that stops it. See [Streams](streams.md).
 
+## `step.sandbox`
+
+**Not turned on yet.** The SDK has these steps, but no engine release does them for
+everyone. Until yours does, do not use them: an engine that does not know them fails the
+run, and one where they are off gives `SandboxNotAllowed`.
+
+A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
+takes a step ID and is not done again on replay.
+
+```ts
+const sb = await step.sandbox.create("create", { image: "node", vcpu: 1 });
+await sb.files.write("write", "/work/index.js", "console.log(1 + 1)");
+const res = await sb.commands.run("run", ["node", "index.js"], { timeout: "5m" });
+if (res.exitCode !== 0) throw new NonRetriableError(res.stderr);
+await sb.destroy("destroy"); // or leave it: it goes when the run ends
+```
+
+| Call | Gives back |
+| --- | --- |
+| `step.sandbox.create(id, { name?, image?, vcpu?, memoryMb?, env?, internet?, idleTimeout? }?)` | the sandbox, with `sandboxId`, `name`, `image`, `vcpu`, `memoryMb` and `expiresAt` |
+| `sb.commands.run(id, command, { cwd?, env?, timeout? }?)` | `{ exitCode, stdout, stderr, stdoutTruncated, stderrTruncated }` |
+| `sb.files.write(id, path, content)` | nothing. `content` is text or a `Uint8Array` |
+| `sb.files.read(id, path)` | the file as text |
+| `sb.files.readBytes(id, path)` | the file as a `Uint8Array` |
+| `sb.destroy(id)` | nothing |
+
+Text as `command` runs through `/bin/sh -c`; a list is a program and its arguments, with
+no shell. Any exit code is a result, not an error. A file is at most 2 MB, and files
+written at the same time (in one `Promise.all`) at most about 3 MB together. A failed
+action throws a `StepError` and is not tried again; compare its `name` with
+`SANDBOX_ERRORS`. The defaults, images and errors are in
+[Protocol](protocol.md#sandbox-steps).
+
 ## Errors
 
 | Class | Use |
@@ -278,6 +311,7 @@ a `Flow` with another app ID.
 | `DEFAULT_BASE_URL` | The engine URL used when none is set. |
 | `SDK_VERSION` | This SDK's version. |
 | `buildManifest`, `manifestHash` | Build the manifest and its hash, as sync sends them. |
+| `SANDBOX_ERRORS` | The names of a failed sandbox step's error. |
 | `hashStepId(id, n)` | The hashed ID of a step ID for its `n`th use. |
 | Types | `FunctionOptions`, `Trigger`, `HandlerContext`, `StepTools`, `FlowFunction`, `FlowEvent`, `IncomingEvent`, `Json`, `RealtimeToken`, `RealtimeMessage`, `StartResult`, `RunSummary`, `RunPage`, `RunCounts`, `RunStatus`, `CancelResult`, `StreamItem`, `StreamToken`, `StreamSnapshot`, and more. |
 

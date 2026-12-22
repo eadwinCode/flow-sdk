@@ -132,6 +132,38 @@ new step; the engine then runs those steps at the same time. It gives back
 `group.Results` (`Value`, `Error` per function, and `AnyError()`). Do not call steps
 from goroutines you start yourself.
 
+## Sandboxes
+
+**Not turned on yet.** The SDK has these steps, but no engine release does them for
+everyone. Until yours does, do not use them: an engine that does not know them fails the
+run, and one where they are off gives `SandboxNotAllowed`.
+
+A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
+takes a step ID and is not done again on replay.
+
+```go
+sb, err := step.CreateSandbox(ctx, "create", step.SandboxOpts{Image: "go", VCPU: 1})
+if err != nil {
+	return nil, err
+}
+res, err := sb.Run(ctx, "test", "go test ./...", step.CommandOpts{Timeout: 10 * time.Minute})
+```
+
+| Function | Gives back |
+| --- | --- |
+| `step.CreateSandbox(ctx, id, step.SandboxOpts{Name, Image, VCPU, MemoryMB, Env, NoInternet, IdleTimeout})` | `*step.Sandbox` |
+| `sb.Run(ctx, id, command, step.CommandOpts{Cwd, Env, Timeout})` | `step.CommandResult`. `command` runs through `/bin/sh -c` |
+| `sb.Exec(ctx, id, []string{program, args...}, step.CommandOpts{...})` | the same, with no shell |
+| `sb.WriteFile(ctx, id, path, content)` | `error` |
+| `sb.ReadFile(ctx, id, path)` | `[]byte` |
+| `sb.Destroy(ctx, id)` | `error`. Without it, the sandbox goes when the run ends |
+
+Any exit code is a result, not an error. A file is at most 2 MB, and files written at the
+same time (in one `group.Parallel`) at most about 3 MB together. A failed action gives a
+`*step.StepError` and is not tried again; compare its `Name` with `step.SandboxTimeout`
+and the others. The defaults, images and errors are in
+[Protocol](protocol.md#sandbox-steps).
+
 ## Errors
 
 | Function | Use |

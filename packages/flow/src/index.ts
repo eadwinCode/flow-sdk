@@ -14,6 +14,8 @@ export type { RealtimeMessage, RealtimeState, RealtimeToken, StreamItem, StreamT
 export { NonRetriableError, RetryAfterError, StepError, StreamClosedError, StreamGoneError } from "./errors.ts";
 export { hashStepId } from "./execute.ts";
 export { buildManifest, manifestHash, serve, type FetchHandler, type ServeOptions, type WaitUntil } from "./serve.ts";
+export type { CommandOptions, Sandbox, SandboxOptions, SandboxTools } from "./sandbox.ts";
 export { SDK_VERSION } from "./version.ts";
 export type * from "./types.ts";
-export type { FlowEvent, IncomingEvent, Json, SerializedError } from "@clevix/protocol";
+export { SANDBOX_ERRORS } from "@clevix/protocol";
+export type { FlowEvent, IncomingEvent, Json, SandboxErrorName, SandboxImage, SandboxRunResult, SerializedError } from "@clevix/protocol";

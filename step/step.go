@@ -1,5 +1,5 @@
 // Package step has the durable steps a flow function calls: Run, Sleep,
-// SleepUntil, WaitForEvent, Invoke and Send.
+// SleepUntil, WaitForEvent, Invoke, Send and CreateSandbox.
 //
 // How replay works: the engine calls the function from the top on every
 // request, with the results of finished steps (the memo). A step that is in

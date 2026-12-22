@@ -1,5 +1,6 @@
 import { parseDuration, type InvokeRequest, type Json, type Opcode, type SerializedError } from "@clevix/protocol";
 import { NonRetriableError, RetryAfterError, serializeError, StepError } from "./errors.ts";
+import { sandboxTools } from "./sandbox.ts";
 import { sha1Hex } from "./sha1.ts";
 import type { FlowFunction, HandlerContext, StepRunInfo, StepTools } from "./types.ts";
 
@@ -96,17 +97,18 @@ export async function execute(fn: FlowFunction, request: InvokeRequest): Promise
       return Promise.reject(new Error(`step ${id}: memo entry was not loaded`));
     }
 
+    let op: Opcode | undefined;
+    try {
+      // Built only for a new step: Sleep.until must never be computed on replay. Also when
+      // another step is the target: wrong input must throw the same on every call.
+      op = makeOp ? makeOp(hashed) : undefined;
+    } catch (err) {
+      return Promise.reject(err);
+    }
     if (target !== undefined) {
       if (hashed === target && run && !state.target) state.target = { id: hashed, name: id, run };
       else skipped++;
     } else {
-      let op: Opcode | undefined;
-      try {
-        // Built only for a new step: Sleep.until must never be computed on replay.
-        op = makeOp ? makeOp(hashed) : undefined;
-      } catch (err) {
-        return Promise.reject(err);
-      }
       found.push({ id: hashed, name: id, ...(run ? { run } : {}), ...(op ? { op } : {}) });
     }
     signal();
@@ -139,6 +141,7 @@ export async function execute(fn: FlowFunction, request: InvokeRequest): Promise
         ...(options.data !== undefined ? { data: options.data } : {}),
         ...(options.timeout !== undefined ? { timeout: options.timeout } : {}),
       })),
+    sandbox: sandboxTools(call),
   };
 
   const ctx: HandlerContext = {

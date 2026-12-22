@@ -309,17 +309,17 @@ Opcodes for the step kinds:
 | `step.waitForEvent(id, { event, timeout, match? , if? })` | `WaitForEvent { event, timeout, match?, if? }` | the matching event, or `null` on timeout (Go: `ErrEventNotReceived`) |
 | `step.sendEvent(id, event \| events)` | `SendEvent { events }` | `{ ids: string[] }` |
 | `step.invoke(id, { function, data?, timeout? })` | `InvokeFunction { function, data?, timeout? }` (`function` is the full `<appId>-<functionId>`) | the child's output, or `{ error }` (thrown as `StepError`) |
-| Sandbox steps (not in the SDKs yet) | `Sandbox { request }`, see [Sandbox steps](#sandbox-steps) | the action's result, or `{ error }` (thrown as `StepError`) |
+| `step.sandbox.create(id, options?)`, and the sandbox's own steps | `Sandbox { request }`, see [Sandbox steps](#sandbox-steps) | the action's result, or `{ error }` (thrown as `StepError`) |
 
 `Sleep.until` must be computed only when the step is new, never on replay, since the
 memo decides replay.
 
 ### Sandbox steps
 
-A sandbox is a small, separate Linux machine that a run can start. **Not released yet:**
-no SDK sends this opcode today. An engine without it refuses the app's whole answer
+A sandbox is a small, separate Linux machine that a run can start. **Not turned
+on yet.** An engine without this opcode refuses the app's whole answer
 ("app returned 206 without a valid list of steps"), tries again, and in the end fails the
-run. So the engine must have it before an SDK does. The types are in
+run. So an app may only use it once its engine has it. The types are in
 [`packages/protocol/src/sandbox.ts`](https://github.com/eadwinCode/flow-sdk/blob/main/packages/protocol/src/sandbox.ts).
 
 Each action is one step. The SDK reports it like `InvokeFunction` and never runs
@@ -344,6 +344,10 @@ memo. So a command may take longer than the function's step timeout.
   `15m`, `encoding` `utf8`. It also checks the values, so the SDK does not check the
   image's name or the size.
 - `image` is `node`, `python`, `go`, `rust`, `dotnet` or `full` (all of them).
+- `vcpu` is 1, 2 or 4, up to the plan's limit. `memoryMb` is 1024, 2048 or 4096 for each
+  vCPU, at most 12288.
+- `env` names have only letters, digits and `_`, and do not start with a digit. All of
+  `env` is at most 64 KB, and a command at most 100 KB.
 - `command` as text runs through `/bin/sh -c`. As a list it is a program and its
   arguments, with no shell.
 - Any `exitCode` is a result, not an error.
