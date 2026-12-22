@@ -277,8 +277,8 @@ Text as `command` runs through `/bin/sh -c`; a list is a program and its argumen
 no shell. Any exit code is a result, not an error. A file is at most 2 MB, and files
 written at the same time (in one `Promise.all`) at most about 3 MB together. A failed
 action throws a `StepError` and is not tried again; compare its `name` with
-`SANDBOX_ERRORS`. The defaults, images and errors are in
-[Protocol](protocol.md#sandbox-steps).
+`SANDBOX_ERRORS`. The images, sizes, limits and errors are
+in [Sandboxes](sandboxes.md).
 
 ## Errors
 

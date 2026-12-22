@@ -371,7 +371,7 @@ be safe to run twice. The error's `name` says why:
 | `SandboxNotFound` | No such sandbox in this run, or it was already removed |
 | `SandboxLost` | The machine stopped during the step. A command may have done part of its work |
 | `SandboxTimeout` | The command passed its `timeout` and was killed |
-| `SandboxCommandFailed` | The program or the working folder is not there, or the command never started |
+| `SandboxCommandFailed` | The program or the working folder is not there, the command never started, or it was cut off (for example out of memory) |
 | `SandboxFileFailed` | The file is missing, too big, or not UTF-8 when read as `utf8` |
 
 ### Errors

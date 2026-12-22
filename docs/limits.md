@@ -114,6 +114,23 @@ See also [Realtime](realtime.md#limits).
 The end item that `close` writes counts toward the limits, but is never refused for
 them.
 
+## Sandboxes
+
+[Sandboxes](sandboxes.md) are not turned on yet.
+
+| What | Limit |
+| --- | --- |
+| Sandboxes at once, vCPU of one, and its longest life | set by the plan |
+| vCPU | 1, 2 or 4 |
+| Memory | 1024, 2048 or 4096 MB for each vCPU, at most 12,288 MB |
+| Disk | 4 GB for each vCPU |
+| One file, written or read | 2 MB |
+| Output kept of a command | the last 512 KB of `stdout`, and of `stderr`; less if it is full of control characters |
+| One command, with its arguments | 100 KB |
+| `env`, names and values | 64 KB for one sandbox, and for one command |
+| Command `timeout` | default 5 minutes; never longer than the sandbox lives |
+| `idleTimeout` | default 15 minutes |
+
 ## Timing
 
 | What | Time |

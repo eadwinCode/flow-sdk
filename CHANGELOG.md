@@ -6,7 +6,7 @@
   start a small, separate Linux machine for the run, with steps to run commands, write
   and read files, and remove it. Do not use them until your engine has sandboxes: an
   engine that does not know them fails the run. See
-  [TypeScript](docs/typescript.md#stepsandbox) and [Go](docs/go.md#sandboxes).
+  [Sandboxes](docs/sandboxes.md).
 - **TypeScript: a step call with wrong input now throws on every call.** Before, a caught
   error from `step.sleep("id", "nonsense")` was not thrown again while the engine ran a
   parallel step, and the run failed with `StepNotFound`.

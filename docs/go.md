@@ -161,8 +161,8 @@ res, err := sb.Run(ctx, "test", "go test ./...", step.CommandOpts{Timeout: 10 * 
 Any exit code is a result, not an error. A file is at most 2 MB, and files written at the
 same time (in one `group.Parallel`) at most about 3 MB together. A failed action gives a
 `*step.StepError` and is not tried again; compare its `Name` with `step.SandboxTimeout`
-and the others. The defaults, images and errors are in
-[Protocol](protocol.md#sandbox-steps).
+and the others. The images, sizes, limits and errors are in
+[Sandboxes](sandboxes.md).
 
 ## Errors
 

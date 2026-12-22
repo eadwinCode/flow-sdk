@@ -109,6 +109,7 @@ export default defineConfig({
           { text: 'Flow control', link: '/flow-control' },
           { text: 'Realtime', link: '/realtime' },
           { text: 'Streams', link: '/streams' },
+          { text: 'Sandboxes', link: '/sandboxes' },
           { text: 'Going to production', link: '/production' },
         ],
       },
