@@ -26,7 +26,7 @@ Guides:
 - [Flow control](flow-control.md): concurrency, throttle, rate limit, debounce, batching, priority, idempotency, singleton
 - [Realtime](realtime.md): live messages from a function to the browser
 - [Streams](streams.md): kept output a reader follows from any offset
-- [Sandboxes](sandboxes.md): commands in a small, separate Linux machine (not turned on yet)
+- [Sandboxes](sandboxes.md): commands in a small, separate Linux machine (coming soon)
 - [Going to production](production.md): sync, keys, the dashboard, troubleshooting
 
 Reference:

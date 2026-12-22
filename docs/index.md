@@ -58,7 +58,7 @@ const docsMap = [
       { text: 'Flow control', note: 'Concurrency, throttle, debounce, batching', link: '/flow-control' },
       { text: 'Realtime', note: 'Live messages to the browser', link: '/realtime' },
       { text: 'Streams', note: 'Kept output a reader can follow', link: '/streams' },
-      { text: 'Sandboxes', note: 'Run commands in a separate machine (not on yet)', link: '/sandboxes' },
+      { text: 'Sandboxes', note: 'Run commands in a separate machine (coming soon)', link: '/sandboxes' },
       { text: 'Going to production', note: 'Sync, keys, troubleshooting', link: '/production' },
     ],
   },

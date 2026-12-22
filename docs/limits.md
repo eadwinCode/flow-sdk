@@ -116,7 +116,7 @@ them.
 
 ## Sandboxes
 
-[Sandboxes](sandboxes.md) are not turned on yet.
+[Sandboxes](sandboxes.md) are coming soon. They are not turned on yet.
 
 | What | Limit |
 | --- | --- |

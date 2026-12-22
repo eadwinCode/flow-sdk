@@ -316,11 +316,14 @@ memo decides replay.
 
 ### Sandbox steps
 
-A sandbox is a small, separate Linux machine that a run can start. **Not turned
-on yet.** An engine without this opcode refuses the app's whole answer
-("app returned 206 without a valid list of steps"), tries again, and in the end fails the
-run. So an app may only use it once its engine has it. The types are in
+**Coming soon.** Sandboxes are not turned on in Clevix Flow yet.
+
+A sandbox is a small, separate Linux machine that a run can start. The types are in
 [`packages/protocol/src/sandbox.ts`](https://github.com/eadwinCode/flow-sdk/blob/main/packages/protocol/src/sandbox.ts).
+
+An older engine does not know this opcode. It refuses the app's whole answer ("app
+returned 206 without a valid list of steps"), tries again, and in the end fails the run.
+An engine where sandboxes are off fails the step with `SandboxNotAllowed`.
 
 Each action is one step. The SDK reports it like `InvokeFunction` and never runs
 anything itself: the engine does the action, then calls the app with the result in the

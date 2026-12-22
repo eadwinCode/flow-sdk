@@ -2,11 +2,10 @@
 
 ## Unreleased
 
-- **Sandbox steps, not turned on yet.** `step.sandbox.create` / Go `step.CreateSandbox`
-  start a small, separate Linux machine for the run, with steps to run commands, write
-  and read files, and remove it. Do not use them until your engine has sandboxes: an
-  engine that does not know them fails the run. See
-  [Sandboxes](docs/sandboxes.md).
+- **Sandbox steps, coming soon.** `step.sandbox.create` / Go `step.CreateSandbox` start a
+  small, separate Linux machine for the run, with steps to run commands, write and read
+  files, and remove it. Sandboxes are not turned on in Clevix Flow yet, so do not use
+  these steps: the run would fail. See [Sandboxes](docs/sandboxes.md).
 - **TypeScript: a step call with wrong input now throws on every call.** Before, a caught
   error from `step.sleep("id", "nonsense")` was not thrown again while the engine ran a
   parallel step, and the run failed with `StepNotFound`.

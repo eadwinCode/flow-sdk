@@ -134,12 +134,11 @@ from goroutines you start yourself.
 
 ## Sandboxes
 
-**Not turned on yet.** The SDK has these steps, but no engine release does them for
-everyone. Until yours does, do not use them: an engine that does not know them fails the
-run, and one where they are off gives `SandboxNotAllowed`.
+**Coming soon.** Sandboxes are not turned on in Clevix Flow yet, so do not use these
+steps: the run would fail.
 
 A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
-takes a step ID and is not done again on replay.
+needs a step ID. A finished call does not run again when the run continues.
 
 ```go
 sb, err := step.CreateSandbox(ctx, "create", step.SandboxOpts{Image: "go", VCPU: 1})

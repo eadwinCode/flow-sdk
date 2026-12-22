@@ -1,9 +1,8 @@
 # Sandboxes
 
-::: warning Not turned on yet
-The SDKs have these steps, but Clevix Flow does not run them for everyone yet. Do not use
-them until it does. An engine that does not know them fails the run, and one where they
-are off gives `SandboxNotAllowed`.
+::: warning Coming soon
+Sandboxes are not turned on in Clevix Flow yet, so do not use these steps: the run would
+fail.
 :::
 
 A sandbox is a small, separate Linux machine that a run can start. You run commands in it,
