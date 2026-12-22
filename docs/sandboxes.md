@@ -70,8 +70,8 @@ The disk is 4 GB for each vCPU.
 Sandboxes are on the paid plans. Your plan sets how many you may have at once, the largest
 size and the longest life: see **Billing** in the dashboard. They need SDK v0.11.0 or later.
 
-You pay for the time a sandbox is on, also while it does nothing. It comes out of your
-plan's included usage first. About, for one hour:
+You pay for the time a sandbox is on, also while it does nothing. Your plan's included
+usage pays first, then your wallet. About, for one hour:
 
 | Size | Price |
 | --- | --- |
@@ -98,7 +98,9 @@ It is removed when the first of these happens:
 - you call `destroy`. You pay for the time it is on, so do this when more work follows;
 - it had no command for its `idleTimeout`: 15 minutes, if you do not set it. A long
   `step.sleep` or `step.waitForEvent` counts as idle too;
-- it reaches your plan's longest life. `expiresAt` says when that is.
+- it reaches your plan's longest life. `expiresAt` says when that is;
+- your account runs out of money (included usage and wallet), your plan ends, or your
+  workspace is suspended. This can stop a command half way.
 
 A sandbox works only in the run that made it, and nothing is kept after it.
 
@@ -115,7 +117,7 @@ Its `StepError` comes into your function at once. Compare its name with `SANDBOX
 | Name | What happened | What to do |
 | --- | --- | --- |
 | `SandboxInvalid` | A setting is wrong: image, size, path or duration | Fix the code. The message says which |
-| `SandboxNotAllowed` | Your plan has no sandboxes, or not this size; or they are off | Pick a smaller size, or another plan |
+| `SandboxNotAllowed` | Your plan has no sandboxes, or not this size; your account is out of money or suspended; or sandboxes are off | Read the message. Pick a smaller size or another plan, or add money on the Billing page |
 | `SandboxStartFailed` | The machine did not start | Create one again, with a new step ID |
 | `SandboxNotFound` | It was already removed, or is not this run's | Check `idleTimeout` and `destroy` |
 | `SandboxLost` | The machine stopped during the step | Create one again, if the work is safe to repeat |

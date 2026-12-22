@@ -20,8 +20,9 @@ Open the dashboard: [dashboard.flow.clevixstudio.com](https://dashboard.flow.cle
    characters, and a **Team name**. The team name makes your account and its first
    workspace.
 2. Open the link in the email you get, and click **This is my email**.
-3. You land on the account's **Billing** page. Pick a plan (**Choose ...**). A
-   workspace can not add apps until its account has a plan.
+3. You land on the account's **Billing** page. You start on the Free plan: 1 app and $1
+   of usage, given once. That is enough for this guide. For more, pick a plan
+   (**Choose ...**).
 
 Were you invited? Sign up from the link in the invite. You join that team's account,
 with the role and the workspaces the invite gives you, and skip the plan step.

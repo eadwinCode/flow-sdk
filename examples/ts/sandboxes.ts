@@ -1,7 +1,7 @@
 // Sandboxes: run commands in a small, separate Linux machine.
-// They need a paid plan (docs/sandboxes.md).
+// They need a paid plan, and do not work on a local engine (docs/sandboxes.md).
 // Run: node sandboxes.ts
-// Needs FLOW_SIGNING_KEY and FLOW_EVENT_KEY (and FLOW_BASE_URL for a local engine).
+// Needs FLOW_SIGNING_KEY and FLOW_EVENT_KEY.
 import express from "express";
 import { Flow, SANDBOX_ERRORS, StepError } from "@clevix/flow";
 import { serve } from "@clevix/flow/express";
