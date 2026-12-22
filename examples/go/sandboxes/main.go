@@ -1,5 +1,5 @@
 // Sandboxes: run commands in a small, separate Linux machine.
-// Coming soon: sandboxes are not turned on yet (docs/sandboxes.md).
+// They need a paid plan (docs/sandboxes.md).
 // Run: go run ./sandboxes
 // Needs FLOW_SIGNING_KEY and FLOW_EVENT_KEY (and FLOW_BASE_URL for a local engine).
 package main

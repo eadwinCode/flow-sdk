@@ -1,10 +1,5 @@
 # Sandboxes
 
-::: warning Coming soon
-Sandboxes are not turned on in Clevix Flow yet, so do not use these steps: the run would
-fail.
-:::
-
 A sandbox is a small, separate Linux machine that a run can start. You run commands in it,
 write and read files, and it goes away when the run ends. Use one for:
 
@@ -69,6 +64,22 @@ ffmpeg`. It is gone with the sandbox. Versions may get newer over time.
 | `memoryMb` (Go: `MemoryMB`) | 1024, 2048 or 4096 for each vCPU, at most 12288 | 1024 for each vCPU |
 
 The disk is 4 GB for each vCPU.
+
+## Plans and price
+
+Sandboxes are on the paid plans. Your plan sets how many you may have at once, the largest
+size and the longest life: see **Billing** in the dashboard. They need SDK v0.11.0 or later.
+
+You pay for the time a sandbox is on, also while it does nothing. It comes out of your
+plan's included usage first. About, for one hour:
+
+| Size | Price |
+| --- | --- |
+| 1 vCPU, 1024 MB | $0.08 |
+| 2 vCPU, 4096 MB | $0.18 |
+| 4 vCPU, 8192 MB | $0.36 |
+
+**Usage** in the dashboard shows how much of your spend is sandboxes.
 
 ## Files
 

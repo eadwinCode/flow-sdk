@@ -316,8 +316,6 @@ memo decides replay.
 
 ### Sandbox steps
 
-**Coming soon.** Sandboxes are not turned on in Clevix Flow yet.
-
 A sandbox is a small, separate Linux machine that a run can start. The types are in
 [`packages/protocol/src/sandbox.ts`](https://github.com/eadwinCode/flow-sdk/blob/main/packages/protocol/src/sandbox.ts).
 

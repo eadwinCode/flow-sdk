@@ -40,21 +40,19 @@ uses Express.
 ```bash [TypeScript]
 mkdir hello-flow && cd hello-flow
 npm init -y && npm pkg set type=module
-npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.6.5/clevix-flow-0.6.5.tgz express
+npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.11.0/clevix-flow-0.11.0.tgz express
 ```
 
 ```bash [Go]
 mkdir hello-flow && cd hello-flow
 go mod init hello-flow
-go get github.com/eadwinCode/flow-sdk@v0.6.5
+go get github.com/eadwinCode/flow-sdk@v0.11.0
 ```
 
 :::
 
-v0.6.5 is the newest release. It talks to the engine at
-`https://worker.clevixstudio.com` by default. The next release changes the default
-to `https://worker.flow.clevixstudio.com`. Both addresses reach the same engine
-today, so you do not need to set anything.
+v0.11.0 is the newest release. It talks to the engine at
+`https://worker.flow.clevixstudio.com` by default, so you do not need to set anything.
 
 ## 3. Write a function
 

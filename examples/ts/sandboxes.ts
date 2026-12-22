@@ -1,5 +1,5 @@
 // Sandboxes: run commands in a small, separate Linux machine.
-// Coming soon: sandboxes are not turned on yet (docs/sandboxes.md).
+// They need a paid plan (docs/sandboxes.md).
 // Run: node sandboxes.ts
 // Needs FLOW_SIGNING_KEY and FLOW_EVENT_KEY (and FLOW_BASE_URL for a local engine).
 import express from "express";

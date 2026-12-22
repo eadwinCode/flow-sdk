@@ -10,7 +10,7 @@ The package is not on the npm registry. Each release puts it on its
 Install it by URL; no npm account or login is needed.
 
 ```bash
-npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.6.5/clevix-flow-0.6.5.tgz
+npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.11.0/clevix-flow-0.11.0.tgz
 ```
 
 pnpm, yarn and bun take the same URL (`pnpm add <url>`, `yarn add <url>`,
@@ -18,14 +18,14 @@ pnpm, yarn and bun take the same URL (`pnpm add <url>`, `yarn add <url>`,
 
 ```json
 "dependencies": {
-  "@clevix/flow": "https://github.com/eadwinCode/flow-sdk/releases/download/v0.6.5/clevix-flow-0.6.5.tgz"
+  "@clevix/flow": "https://github.com/eadwinCode/flow-sdk/releases/download/v0.11.0/clevix-flow-0.11.0.tgz"
 }
 ```
 
 and you import from `@clevix/flow` as usual. The lockfile keeps a hash of the file.
 
-To upgrade, put the new version in both places in the URL (`v0.6.5` and
-`clevix-flow-0.6.5.tgz`) and install again. `npm update`, Dependabot and Renovate do
+To upgrade, put the new version in both places in the URL (`v0.11.0` and
+`clevix-flow-0.11.0.tgz`) and install again. `npm update`, Dependabot and Renovate do
 not see new versions of a URL install, so watch the releases (on GitHub: **Watch**,
 **Custom**, **Releases**).
 
@@ -34,9 +34,9 @@ Cloudflare Workers. `flow.realtime.subscribe` and `flow.streams.read` need a glo
 `WebSocket` (Node 22 and later), or one passed as `WebSocket`. For Hono, Express or React, install that package too:
 `@clevix/flow` does not depend on them.
 
-v0.6.5 talks to `https://worker.clevixstudio.com` when `FLOW_BASE_URL` is not set.
-The next release changes the default to `https://worker.flow.clevixstudio.com`. Both
-reach the same engine today.
+The SDK talks to `https://worker.flow.clevixstudio.com` when `FLOW_BASE_URL` is not set.
+v0.6.5 and before used `https://worker.clevixstudio.com`. Both reach the same engine
+today.
 
 ## Serve your functions
 
@@ -248,9 +248,6 @@ The browser side is `readStream` from `@clevix/flow/realtime`:
 gives back a function that stops it. See [Streams](streams.md).
 
 ## `step.sandbox`
-
-**Coming soon.** Sandboxes are not turned on in Clevix Flow yet, so do not use these
-steps: the run would fail.
 
 A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
 needs a step ID. A finished call does not run again when the run continues.

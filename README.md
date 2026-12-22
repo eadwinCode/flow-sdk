@@ -9,8 +9,8 @@ in the other language.
 
 | Language | Install | Guide |
 | --- | --- | --- |
-| Go | `go get github.com/eadwinCode/flow-sdk@v0.6.5` | [Go API](docs/go.md) |
-| TypeScript | `npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.6.5/clevix-flow-0.6.5.tgz` | [TypeScript API](docs/typescript.md) |
+| Go | `go get github.com/eadwinCode/flow-sdk@v0.11.0` | [Go API](docs/go.md) |
+| TypeScript | `npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.11.0/clevix-flow-0.11.0.tgz` | [TypeScript API](docs/typescript.md) |
 
 The TypeScript package is not on the npm registry: install it by the `.tgz` URL of
 a [release](https://github.com/eadwinCode/flow-sdk/releases).
@@ -60,7 +60,7 @@ Both SDKs read the same env vars. Values passed in code win.
 | `FLOW_SIGNING_KEY` | Your app's own signing key, from **Add app** in the dashboard. Checks calls from the engine and signs sync. Required unless dev mode. |
 | `FLOW_SIGNING_KEY_FALLBACK` | The app's old key while you rotate it. |
 | `FLOW_EVENT_KEY` | For sending events from your app. |
-| `FLOW_BASE_URL` | The engine's URL. Default: `https://worker.flow.clevixstudio.com` (`https://worker.clevixstudio.com` in v0.6.5). Set it only if you run your own engine. |
+| `FLOW_BASE_URL` | The engine's URL. Default: `https://worker.flow.clevixstudio.com` (`https://worker.clevixstudio.com` in v0.6.5 and before). Set it only if you run your own engine. |
 | `FLOW_LOCAL_DEV` | Dev mode: no signature checks. On by itself for a local `FLOW_BASE_URL`; `1` turns it on. |
 
 ## Versions
