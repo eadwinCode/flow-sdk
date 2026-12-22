@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.11.0
 
 - **Sandbox steps, coming soon.** `step.sandbox.create` / Go `step.CreateSandbox` start a
   small, separate Linux machine for the run, with steps to run commands, write and read
