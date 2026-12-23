@@ -192,6 +192,8 @@ Everything the engine does: steps and retries, sleeps, waiting for events, sendi
 events from steps, invoking other functions, flow control, cron triggers, failure
 handlers, the run timeline, and [realtime](realtime.md). Cron triggers fire on time.
 
+[Sandboxes](sandboxes.md) do not work locally: `create` fails with `SandboxNotAllowed`.
+
 Old runs go away as in production: 3 days after a run ends (4 days if it failed).
 **Keep** on a run's page keeps it. The engine's daily cleanup runs at 03:17 UTC;
 `bun run dev --no-cron` turns it off.

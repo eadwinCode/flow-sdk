@@ -10,7 +10,7 @@ what it has. For how to use it, start with the
 Needs Go 1.27 or later.
 
 ```bash
-go get github.com/eadwinCode/flow-sdk@v0.6.5
+go get github.com/eadwinCode/flow-sdk@v0.11.0
 ```
 
 The module is public, so no login or `GOPRIVATE` is needed. Import it as:
@@ -27,9 +27,9 @@ To upgrade, run `go get` again with the new version, then `go mod tidy`. Right a
 release, the Go proxy can take a few minutes to see the new tag; if `go get` says
 `unknown revision`, wait, or use `GOPROXY=direct`.
 
-v0.6.5 talks to `https://worker.clevixstudio.com` when `FLOW_BASE_URL` is not set.
-The next release changes the default to `https://worker.flow.clevixstudio.com`
-(`flow.DefaultBaseURL`). Both reach the same engine today.
+The SDK talks to `https://worker.flow.clevixstudio.com` (`flow.DefaultBaseURL`) when
+`FLOW_BASE_URL` is not set. v0.6.5 and before used `https://worker.clevixstudio.com`. Both
+reach the same engine today.
 
 ## Serve your functions
 
@@ -133,9 +133,6 @@ new step; the engine then runs those steps at the same time. It gives back
 from goroutines you start yourself.
 
 ## Sandboxes
-
-**Coming soon.** Sandboxes are not turned on in Clevix Flow yet, so do not use these
-steps: the run would fail.
 
 A sandbox is a small, separate Linux machine for one run. Each call is a step, so it
 needs a step ID. A finished call does not run again when the run continues.

@@ -8,7 +8,7 @@ Both SDKs read the same env vars. A value you pass in code (`new Flow({ ... })` 
 | `FLOW_SIGNING_KEY` | `signingKey` / `SigningKey` | none | The endpoint answers every request with `500 NoSigningKey` (unless dev mode). The sync at boot does nothing. Realtime calls get `401` from the engine. |
 | `FLOW_SIGNING_KEY_FALLBACK` | `signingKeyFallback` / `SigningKeyFallback` | none | Only the main key is used. |
 | `FLOW_EVENT_KEY` | `eventKey` / `EventKey` | none | Sending fails at once: `flow.send needs an event key (eventKey or FLOW_EVENT_KEY)` / `flow: no event key (set FLOW_EVENT_KEY or ClientOpts.EventKey)`. Serving works. |
-| `FLOW_BASE_URL` | `baseUrl` / `BaseURL` | `https://worker.clevixstudio.com` in v0.6.5; `https://worker.flow.clevixstudio.com` from the next release | The default is used. |
+| `FLOW_BASE_URL` | `baseUrl` / `BaseURL` | `https://worker.flow.clevixstudio.com` (`https://worker.clevixstudio.com` in v0.6.5 and before) | The default is used. |
 | `FLOW_LOCAL_DEV` | `isDev` / `Dev` | on when `FLOW_BASE_URL` is local, else off | `1` turns dev mode on. |
 
 ## What each one does

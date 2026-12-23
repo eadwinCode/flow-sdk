@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Sandboxes are on**, for the paid plans. No SDK update needed after v0.11.0. See
+  [Sandboxes](docs/sandboxes.md).
+
 ## v0.11.0
 
 - **Sandbox steps, coming soon.** `step.sandbox.create` / Go `step.CreateSandbox` start a

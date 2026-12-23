@@ -20,8 +20,9 @@ Open the dashboard: [dashboard.flow.clevixstudio.com](https://dashboard.flow.cle
    characters, and a **Team name**. The team name makes your account and its first
    workspace.
 2. Open the link in the email you get, and click **This is my email**.
-3. You land on the account's **Billing** page. Pick a plan (**Choose ...**). A
-   workspace can not add apps until its account has a plan.
+3. You land on the account's **Billing** page. You start on the Free plan: 1 app and $1
+   of usage, given once. That is enough for this guide. For more, pick a plan
+   (**Choose ...**).
 
 Were you invited? Sign up from the link in the invite. You join that team's account,
 with the role and the workspaces the invite gives you, and skip the plan step.
@@ -40,21 +41,19 @@ uses Express.
 ```bash [TypeScript]
 mkdir hello-flow && cd hello-flow
 npm init -y && npm pkg set type=module
-npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.6.5/clevix-flow-0.6.5.tgz express
+npm install https://github.com/eadwinCode/flow-sdk/releases/download/v0.11.0/clevix-flow-0.11.0.tgz express
 ```
 
 ```bash [Go]
 mkdir hello-flow && cd hello-flow
 go mod init hello-flow
-go get github.com/eadwinCode/flow-sdk@v0.6.5
+go get github.com/eadwinCode/flow-sdk@v0.11.0
 ```
 
 :::
 
-v0.6.5 is the newest release. It talks to the engine at
-`https://worker.clevixstudio.com` by default. The next release changes the default
-to `https://worker.flow.clevixstudio.com`. Both addresses reach the same engine
-today, so you do not need to set anything.
+v0.11.0 is the newest release. It talks to the engine at
+`https://worker.flow.clevixstudio.com` by default, so you do not need to set anything.
 
 ## 3. Write a function
 
